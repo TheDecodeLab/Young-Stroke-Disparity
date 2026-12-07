@@ -55,7 +55,11 @@ def test_patient_equivalent_bootstrap_preserves_pairing_and_bounds():
         assert all(0<=v<=100 for v in vals)
         assert c["rule2_RD_pp"]["estimate"]-c["rule1_RD_pp"]["estimate"] == pytest.approx(c["change_RD_pp"]["estimate"])
         assert c["change_RD_pp"]["ci_low"]<c["change_RD_pp"]["ci_high"]
-        assert len(c["change_sensitivity_intervals"])==4
+        assert set(c["change_sensitivity_intervals"]) == {"1", "2", "5", "10", "20", "30", "50"}
+        for d in (2, 5, 10, 20, 30, 50):
+            lo, hi = c["change_sensitivity_intervals"][str(d)]
+            lo1, hi1 = c["change_sensitivity_intervals"]["1"]
+            assert hi-lo == pytest.approx((hi1-lo1)*np.sqrt(d))
 
 
 def test_complete_case_scope_excludes_only_unmapped_records():
