@@ -252,7 +252,7 @@ def analyze(table: pd.DataFrame, outcome: str, scope: str,
                                                    if se>0 else None)
         row["change_sensitivity_intervals"]={str(de):[
             float(effect-Z*se*np.sqrt(de)),float(effect+Z*se*np.sqrt(de))]
-            for de in (1,2,5,10)}
+            for de in (1,2,5,10,20,30,50)}
         result["comparisons"].append(row)
     return result
 
@@ -277,7 +277,7 @@ def save_private(path: Path, result: dict) -> None:
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bootstrap",type=int,default=399)
+    parser.add_argument("--bootstrap",type=int,default=1999)
     parser.add_argument("--seed",type=int,default=20261101)
     parser.add_argument("--output",type=Path,default=OUTPUT)
     parser.add_argument("--acknowledge",required=True)
