@@ -15,7 +15,7 @@ FIELDS = {"Female vs male": "sex", "Black vs White": "race",
 KEYS = ("rule1_RD_pp", "rule2_RD_pp", "change_RD_pp")
 ACK = "I_CONFIRM_INTERNAL_REVIEW_ONLY"
 PRIVATE = Path(__file__).resolve().parents[1] / "results/phase1/full_reconstruction_private"
-SOURCE = PRIVATE / "step88_paired_demographics_private/paired_rule_contrasts_LOCAL_ONLY.json"
+SOURCE = PRIVATE / "step88_paired_demographics_private/paired_rule_contrasts_1999_LOCAL_ONLY.json"
 OUTPUT = PRIVATE / "Figure2_v1.22"
 LEVELS = {
     "sex": ("MALE", "FEMALE"),
@@ -36,7 +36,11 @@ def read_step88(path):
                 or analysis["cohort_n"] != {"Full": 64721, "Complete": 44110}[scope]
                 or analysis["confidence_intervals"] !=
                 "percentile_95pct_patient_independence_working_model"):
-            raise ValueError("Unexpected bootstrap, interval method or cohort")
+            raise ValueError(f"Unexpected Step88 metadata for {scope}: "
+                             f"requested_bootstraps={analysis['requested_bootstraps']}, "
+                             f"valid_bootstraps={analysis['valid_bootstraps']}, "
+                             f"cohort_n={analysis['cohort_n']}, "
+                             f"confidence_intervals={analysis['confidence_intervals']}")
         for contrast, field in FIELDS.items():
             row, = [r for r in analysis["comparisons"] if r["field"] == field]
             if (row["reference"], row["target"]) != LEVELS[field]:
