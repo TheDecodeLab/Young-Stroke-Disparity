@@ -6,3 +6,6 @@ statsmodels>=0.14,<0.15
 
 # Local, internal aggregate-only manuscript figures (Step 34)
 matplotlib>=3.7,<4
+
+# Word supplement reconciliation in Step 86 and its tests
+python-docx>=1.1,<2
