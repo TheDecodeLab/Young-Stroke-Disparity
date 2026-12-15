@@ -97,9 +97,9 @@ def draw(values):
     comparison(5.14,"Outcome ascertainment (step 4)","Same patients, different encounter search rules",
                "Admission only\n(Rule 1)","Admission + other\nsame-day (Rule 2)",admission,full)
     comparison(2.22,"Population restriction (step 5)","Same outcome rule (Rule 2), different populations",
-               f"Full cohort\n(n={n:,})",f"Recognized categories\n(n={nc:,})",full,rest)
+               f"Full cohort\n(n={n:,})",f"Recognized demographics\n(n={nc:,})",full,rest)
     box(7.2,.25,6.65,1.60,fill="white")
-    label(10.525,1.38,"Both decisions changed the direction of the point estimate",8.0,"bold","center")
+    label(10.525,1.38,"Both decisions reversed the point estimate",8.0,"bold","center")
     label(10.525,.76,"Independent clinical validation was unavailable.\nSensitivity does not establish differences in care.",7.8,ha="center")
     fig.subplots_adjust(left=.015,right=.985,bottom=.025,top=.985)
     return fig
