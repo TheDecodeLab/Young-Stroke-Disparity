@@ -316,11 +316,17 @@ def self_test():
     # Fabricated co-capture states: overlapping outcomes and different
     # ethnicity-specific gain. All group sizes are deliberately supported.
     cells=[]
+    rng=np.random.default_rng(100)
     for i,r in enumerate(x.itertuples(index=False)):
         h=int(r.ethnicity=="HISPANIC_LATINO")
-        for b,v,n in ((0,0,50),(15,0,20),(0,15,10),
-                      (10,0,15+2*h),(0,10,10+5*h),(15,15,20),(10,10,10)):
-            cells.append((i,b,v,n))
+        states=((0,0),(15,0),(0,15),(10,0),(0,10),(15,15),(10,10))
+        weights=np.array([50,20,10,15+2*h,10+5*h,20,10],dtype=float)
+        # Avoid perfectly fitted grouped proportions in the synthetic
+        # fixture while retaining positive support and co-capture.
+        counts=rng.multinomial(500,weights/weights.sum())
+        for (b,v),n in zip(states,counts):
+            if n:
+                cells.append((i,b,v,int(n)))
     cells=np.asarray(cells,dtype=np.int64)
     obs=marginals(cells,cells[:,3],len(x))
     totals={k:j.sum(axis=0)@s91.STATES for k,j in obs.items()}
