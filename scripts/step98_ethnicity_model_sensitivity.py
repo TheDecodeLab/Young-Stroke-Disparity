@@ -49,9 +49,12 @@ def formula(x, variant):
         if x.race_unrecognized.nunique() > 1:
             terms += ["race_unrecognized:"+c for c in ("P","held")
                       if x[c].nunique() > 1]
-            if x.year.nunique() > 1:
-                terms.append("race_unrecognized:C(year)")
-            terms.append("C(ethnicity):race_unrecognized")
+            # Explicit reference-level omission prevents a redundant
+            # race-recognition main effect in the interaction design.
+            for level in sorted(x.year.unique())[1:]:
+                terms.append(f"I(race_unrecognized * (year == {level!r}))")
+            for level in sorted(set(x.ethnicity)-{REF}):
+                terms.append(f"I(race_unrecognized * (ethnicity == {level!r}))")
     if variant in ("ethnicity_interactions", "combined_interactions"):
         terms += ["C(ethnicity):"+c for c in ("P","held")
                   if x[c].nunique() > 1]
