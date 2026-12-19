@@ -12,6 +12,8 @@ The primary study uses a locally held TriNetX Research Network export. The analy
 
 ## Reproducibility
 
+**Current manuscript (v1.28):** [Reproduction guide and table/figure provenance](docs/MANUSCRIPT_V128_REPRODUCTION.md). The single entry point is [reproduce_manuscript_v128.py](scripts/reproduce_manuscript_v128.py), which reconciles the frozen reports with selected manuscript tables, renders all five figures and compares their PNGs with the Word-embedded images. Run only on the authorized workstation using the existing private aggregates and clean Word inputs. Historical Diamond remains archival context; no Diamond/NIS reruns or new extraction. Independent local verification and the public release gate remain pending.
+
 - Pipeline and staged consistency tests: [`scripts/`](scripts/) and [`tests/`](tests/)
 - Step 88, paired demographic contrasts and patient-equivalent bootstrap: [`scripts/step88_paired_demographic_rule_contrasts.py`](scripts/step88_paired_demographic_rule_contrasts.py)
 - Step 89, source-header and medication/procedure feasibility: [`scripts/step89_treatment_source_feasibility.py`](scripts/step89_treatment_source_feasibility.py)
@@ -39,3 +41,4 @@ For the exact release blockers, branch cleanup sequence, and checks, see [Public
 ## License
 
 See [`LICENSE`](LICENSE) for code licensing. That code license does **not** grant rights to redistribute clinical research datasets or third-party codebooks and source materials.
+
