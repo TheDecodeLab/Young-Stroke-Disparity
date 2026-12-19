@@ -2,7 +2,7 @@
 
 **Scope:** encounter-selection methodology in the Research Network, with stroke neuroimaging as the empirical case study. The Diamond results are archival temporal-window context. NIS is not part of the current manuscript. No new source scan, cohort construction, model fitting, or Diamond/NIS rerun is required by this verification workflow.
 
-**Status:** implementation and fabricated-input unit tests completed; actual frozen-report verification pending authorized workstation execution. The public release safety gate remains blocked. The original manuscript and supplement are controlled deliverables, not Git inputs for redistribution.
+**Status (2026-12-18):** Authorized workstation run at `7205512c21d6621ee95afd0067c520b5d1c55991` passed the two no-Word synthetic tests and all frozen-report stage/reconciliation checks. All 15 canonical display-table fingerprints matched the independently computed v1.28 Word reference, including the archival S27 arithmetic. All five figures rendered; PNG hashes differed from the manuscript-embedded images. Visual equivalence remains to be checked. The public release safety gate remains blocked. The original manuscript and supplement are controlled deliverables, not Git inputs for redistribution.
 
 ## Current workflow
 
@@ -28,6 +28,13 @@ The runtime dependencies are in `requirements.txt`. The receipt records actual v
 Use `scripts/reproduce_v128_from_frozen.py` when the clean Word documents are held elsewhere. It constructs display tables from frozen aggregate reports, renders the current five figures (the fifth requires the four already archived Diamond counts from S27), and prints canonical display-table fingerprints and PNG hashes. Compare these with fingerprints independently generated from the clean manuscript using `document_rows()` and `print_fingerprints()` in that module. A matching fingerprint verifies the rounded table cells and row labels, not model validity or undisplayed precision. A differing fingerprint requires reconciliation before publication. Keep the output directory private; do not transfer figures or source reports without applicable disclosure review. No archived counts are embedded in this script. No data extraction or model fits are executed.
 
 Run `python scripts/reproduce_v128_from_frozen.py --help` for the options. This route supports the existing Python 3.9 workstation environment and does not require copying the Word documents.
+
+## Verification receipt (scope-limited)
+
+- Workstation: existing Python 3.9 virtual environment. Two targeted tests passed, 14 non-fatal Matplotlib/Pyparsing deprecation warnings.
+- Exact display-cell fingerprint matches: Table 1, Table 2, S4, S8A, S8B, S14, S18, S19, S20, S21, S22, S23, S25, S26 and S27. S27 reflects supplied historical counts, not a rerun or independent source verification.
+- Generated PNGs: Figures 1, 2, 3, S1 and S2. Each differs at byte level from its corresponding embedded image. Different renderer or font versions are plausible but not verified. Inspect the local renderings for labels, markers, axes, intervals and clipping before replacing manuscript images.
+- No fresh extraction, model fitting or Diamond/NIS rerun. No private reports, hashes or figure outputs were committed. Other table/prose checks, exact environment inventory, individual investigator declarations and governance approval remain pending.
 
 ## Current figure map
 
