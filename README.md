@@ -12,7 +12,7 @@ The primary study uses a locally held TriNetX Research Network export. The analy
 
 ## Reproducibility
 
-**Current manuscript (v1.28):** [Reproduction guide and table/figure provenance](docs/MANUSCRIPT_V128_REPRODUCTION.md). The single entry point is [reproduce_manuscript_v128.py](scripts/reproduce_manuscript_v128.py), which reconciles the frozen reports with selected manuscript tables, renders all five figures and compares their PNGs with the Word-embedded images. Run only on the authorized workstation using the existing private aggregates and clean Word inputs. Historical Diamond remains archival context; no Diamond/NIS reruns or new extraction. Independent local verification and the public release gate remain pending.
+**Current manuscript (v1.28):** [Reproduction guide and table/figure provenance](docs/MANUSCRIPT_V128_REPRODUCTION.md). Use [reproduce_v128_from_frozen.py](scripts/reproduce_v128_from_frozen.py) on the authorized workstation when Word files are held elsewhere, or [reproduce_manuscript_v128.py](scripts/reproduce_manuscript_v128.py) for direct Word reconciliation. The workstation run matched all 15 display-table fingerprints and rendered all five figures; visual equivalence remains pending. Historical Diamond remains archival context; no Diamond/NIS reruns or new extraction. The public release gate remains blocked.
 
 - Pipeline and staged consistency tests: [`scripts/`](scripts/) and [`tests/`](tests/)
 - Step 88, paired demographic contrasts and patient-equivalent bootstrap: [`scripts/step88_paired_demographic_rule_contrasts.py`](scripts/step88_paired_demographic_rule_contrasts.py)
