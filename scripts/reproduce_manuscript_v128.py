@@ -402,7 +402,7 @@ def run(args):
     with plt.rc_context():
         rd.draw(rows,out/"Figure2_demographic_contrasts")
     with plt.rc_context():
-        mod.draw(data,out/"FigureS1_modality.png")
+        mod.draw(data,out/"FigureS1_modality.png",publication=True)
     # Original S1 renderer is PNG only. Preserve the original renderer.
     figures=sorted(p for p in out.iterdir() if p.is_file())
     require(len(list(out.glob("*.png")))==5,"Five figure PNGs expected")
