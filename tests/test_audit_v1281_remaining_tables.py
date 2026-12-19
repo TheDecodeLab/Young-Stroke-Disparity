@@ -27,3 +27,13 @@ class RemainingTables(unittest.TestCase):
         with self.assertRaises(ValueError):a.count(101,100)
         assert a.hashes({'S1':[['Head CT','12345']]})!=a.hashes({'S1':[['Head CT','12346']]})
         assert a.hashes({'S15':[['rule1','Female vs male','−0.00 (−0.01, 0.01)']]})==a.hashes({'S15':[['rule1','Female vs male','+0.00 (-0.01, +0.01)']]})
+
+    def test_selected_attribution_categories(self):
+        counts={k:10 for k in a.ATTR}
+        expected=a.attribution_rows(counts,100)
+        assert len(expected)==7
+        assert a.attribution_rows(dict(counts,TYPE_OTHER=5),100)==expected
+        with self.assertRaises(ValueError):
+            a.attribution_rows({k:v for k,v in counts.items() if k!='TYPE_UNKNOWN'},100)
+        with self.assertRaises(ValueError):
+            a.attribution_rows(dict(counts,TYPE_OTHER=101),100)
