@@ -320,8 +320,11 @@ def check_overlap(s, r):
 
 
 def digest(p):
+    h = hashlib.sha256()
     with p.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def compare_embedded(m,s,out):
@@ -352,6 +355,8 @@ def safe_path(p):
 
 def run(args):
     os.umask(0o077)
+    require(args.manuscript.is_file(), "Clean manuscript DOCX not found; supply its actual local path")
+    require(args.supplement.is_file(), "Clean supplement DOCX not found; supply its actual local path")
     out = args.out.absolute()
     safe_path(out)
     require(not out.exists(),"Output must be a new directory")
