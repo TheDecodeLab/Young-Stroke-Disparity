@@ -1,0 +1,71 @@
+# Manuscript v1.28: reproduction and release status
+
+**Scope:** encounter-selection methodology in the Research Network, with stroke neuroimaging as the empirical case study. The Diamond results are archival temporal-window context. NIS is not part of the current manuscript. No new source scan, cohort construction, model fitting, or Diamond/NIS rerun is required by this verification workflow.
+
+**Status:** implementation and fabricated-input unit tests completed; actual frozen-report verification pending authorized workstation execution. The public release safety gate remains blocked. The original manuscript and supplement are controlled deliverables, not Git inputs for redistribution.
+
+## Current workflow
+
+Run from the root of an authorized clone on `analysis-rebuild-phase1-audit`. Use the existing approved virtual environment (Python 3.11 or later). Place the two **clean** v1.28 Word documents at accessible local paths outside Git. Do not copy the documents, reports, images, or private receipts into a public repository.
+
+```bash
+source .venv/bin/activate
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m pytest -q tests/test_reproduce_manuscript_v128.py
+python scripts/reproduce_manuscript_v128.py \
+  --manuscript "/absolute/path/Young_Stroke_Manuscript_v1.28.docx" \
+  --supplement "/absolute/path/Young_Stroke_Supplement_v1.28.docx" \
+  --out results/phase1/full_reconstruction_private/manuscript_v128_reproduction_LOCAL_ONLY \
+  --acknowledge I_CONFIRM_INTERNAL_REVIEW_ONLY
+```
+
+The output directory must not exist. Choose a different new directory for subsequent runs. The script reads **only** the frozen JSON aggregate reports under the private results root and the two clean Word documents. It checks report stage and reconciliation flags, numerator/denominator arithmetic, printed rounding, model labels and supported intervals. It intentionally fails on mismatches. It writes five figure PNGs, PDFs where the original renderer supports them, the original Figure 2 SVG, private hashes and a package/environment receipt. It compares regenerated PNGs to the actual Word-embedded figures. Byte/pixel mismatches may reflect library or font versions; they require visual review, not silent acceptance. It does not print numeric study values. Return only the status lines from the terminal, not the private receipt or source reports.
+
+The runtime dependencies are in `requirements.txt`. The receipt records actual versions of the numerical/rendering packages and a private `pip freeze --all` inventory. Version ranges in requirements are not an exact lock; do not install or upgrade dependencies in the working analysis environment simply to match a new release. An exact environment specification will be finalized from the approved local run.
+
+## Current figure map
+
+| Manuscript label | Authoritative source | Current renderer |
+|---|---|---|
+| Figure 1 | Step68 four-rule counts, cross-checked against Step91 and Table 1; structural rule matrix | `figures_manuscript_v128.py` |
+| Figure 2 | Step88 any-code adjusted reports, reconciled against Table 2 and S8A | `step90_figure2_demographic_contrasts_v2.py` |
+| Figure 3 | Step99 restriction/model bootstrap with Step98 target sizes; S18/S19 compared at displayed precision | `figures_manuscript_v128.py` |
+| Figure S1 | Step68 modality P-group counts and S4 | `step86_figure1_from_frozen.py` |
+| Figure S2 | Step102 time-window aggregates and S25; archived Diamond S27 table | `figures_manuscript_v128.py` |
+
+The v1.28 renderer uses reconciled display precision for Figures 1, 3, and S2. This preserves the published figure geometry. The wrapper adds upstream frozen-report reconciliation rather than treating Word as independent evidence. Historical Diamond counts and percentages are checked for arithmetic only. Without a frozen archived source separate from the manuscript table, the Diamond panel cannot pass independent source verification. Do not recalculate Diamond or NIS.
+
+## Table provenance and scope
+
+| Tables | Source or planned check | This entry point |
+|---|---|---|
+| Main 1 | Step68 and Step91; counts, Wilson CIs and gains | Checks |
+| Main 2 | Step88 paired adjusted any-code values | Checks |
+| S1–S2 | Fixed CPT14 code list and encounter definition crosswalk; review against source implementation | Pending separate semantic audit |
+| S3 | Step68 and Step87 standardized aggregate review | Pending |
+| S4 | Step68 counts, displayed proportions and overall Wilson intervals | Checks |
+| S5–S7 | Step68/82/legacy demographic aggregate and model provenance; verify actual frozen evidence | Pending |
+| S8 A/B | Step88 any and advanced outcomes and paired change | Checks |
+| S9–S13 | Frozen cohort, demographic and linkage reports; verify source-level table provenance | Pending |
+| S14 | Step91 all three model samples, rule-specific and paired estimates, withheld statuses | Checks |
+| S15–S17 | Steps92 and 98 point estimates/decomposition; verify table-specific interval provenance | Pending |
+| S18 | Step97 crude and Step99 adjusted change, all displayed restriction rows | Checks |
+| S19 | Step99 all displayed model × target rows; Step98 target sizes | Checks |
+| S20 | Step100 brain, vascular and paired differences | Checks |
+| S21–S23 | Step101D vocabulary capture, adjusted differences, reperfusion subgroups | Checks |
+| S24 | Step101A/B/C public codebook and release receipt | Pending semantic audit |
+| S25–S26 | Step102 restricted temporal windows and adjusted paired estimates | Checks |
+| S27 | Archived Diamond table; numerator/percentage arithmetic | Arithmetic only |
+
+This is a scoped validator, not a claim that every numerical sentence, all supplemental tables, or all data lineage has been independently reproduced. Complete the remaining checks against authorized existing artifacts before final publication.
+
+## Repository organization and governance
+
+Use this document and the wrapper as the current manuscript entry point. Older scripts and stage documents remain historical implementation records. Do not delete or move them while dependent analyses or provenance references may use them. The current scientific code is on `analysis-rebuild-phase1-audit`; `master` remains the historical default. The prior release audit documents the draft PR and five blocked legacy paths. See [Publication release audit](PUBLICATION_RELEASE_AUDIT_2026-11-02.md).
+
+1. Promptly seek institutional data-steward guidance for the public legacy derived patient-level file and output-bearing notebook, historical aggregates, and historical Git exposure. Consider containment in coordination with authorized repository administrators. Do not download or redistribute the flagged data for this audit.
+2. Preserve an authorized research archive, prepare a reviewed code-only publication snapshot, and address history and caches through an approved disposition. Ignoring or deleting files at HEAD does not erase history. A fresh code-only repository may be preferable to rewriting existing research history.
+3. Finish frozen-report reconciliation and visual verification. Record the exact environment and commit; keep private inputs and outputs private.
+4. After author/institutional review and verified release-gate success, consolidate the active implementation onto the intended default branch and tag the approved publication version. Do not merge the draft PR, remove branches, change visibility or force-push without explicit approval and an agreed remediation plan.
+
+No new data extraction or analysis was initiated by this work.
