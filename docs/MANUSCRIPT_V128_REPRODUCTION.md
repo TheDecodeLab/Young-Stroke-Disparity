@@ -23,6 +23,12 @@ The output directory must not exist. Choose a different new directory for subseq
 
 The runtime dependencies are in `requirements.txt`. The receipt records actual versions of the numerical/rendering packages and a private `pip freeze --all` inventory. Version ranges in requirements are not an exact lock; do not install or upgrade dependencies in the working analysis environment simply to match a new release. An exact environment specification will be finalized from the approved local run.
 
+## Workstation without Word files
+
+Use `scripts/reproduce_v128_from_frozen.py` when the clean Word documents are held elsewhere. It constructs display tables from frozen aggregate reports, renders the current five figures (the fifth requires the four already archived Diamond counts from S27), and prints canonical display-table fingerprints and PNG hashes. Compare these with fingerprints independently generated from the clean manuscript using `document_rows()` and `print_fingerprints()` in that module. A matching fingerprint verifies the rounded table cells and row labels, not model validity or undisplayed precision. A differing fingerprint requires reconciliation before publication. Keep the output directory private; do not transfer figures or source reports without applicable disclosure review. No archived counts are embedded in this script. No data extraction or model fits are executed.
+
+Run `python scripts/reproduce_v128_from_frozen.py --help` for the options. This route supports the existing Python 3.9 workstation environment and does not require copying the Word documents.
+
 ## Current figure map
 
 | Manuscript label | Authoritative source | Current renderer |
