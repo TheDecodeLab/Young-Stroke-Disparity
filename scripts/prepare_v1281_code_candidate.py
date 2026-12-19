@@ -19,7 +19,7 @@ def allowed(path):
     p=PurePosixPath(path)
     if p.is_absolute() or '..' in p.parts or any(x.startswith('.') and x!='.gitignore' for x in p.parts):
         return False
-    if path in ROOT_FILES:return True
+    if path in ROOT_FILES or path=='pytest.ini':return True
     if p.parts[0] in ('scripts','tests') and p.suffix=='.py':
         return True
     if p.parts[0]=='docs' and p.suffix in DOC_SUFFIXES:
