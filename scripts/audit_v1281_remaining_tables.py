@@ -60,6 +60,15 @@ def need(ok,label):
 def count(k,n,slash=False):
     need(0<=k<=n and n>0,'invalid count/denominator')
     return f'{k:,}'+(f'/{n:,}' if slash else '')+f' ({100*k/n:.2f})'
+def attribution_rows(cats,gains):
+    # S12 explicitly describes selected overlapping categories; remaining source
+    # types are not displayed. Require the seven exact labels, never collapse
+    # other categories into TYPE_UNKNOWN or assign a zero for a missing key.
+    need(set(ATTR).issubset(cats),'missing displayed Step94 category')
+    need(all(isinstance(v,int) and 0<=v<=gains for v in cats.values()),
+         'invalid Step94 overlapping count')
+    return [[label,count(cats[k],gains)] for k,label in ATTR.items()]
+
 def number(v): return f'{float(v):+.2f}'
 def triple(v): return prior.estimate(v)
 def private_file(rel):
@@ -178,10 +187,7 @@ def rows_from_reports(gain_log=None,refit=False):
     a94=report('step94_same_day_attribution_private/same_day_attribution_LOCAL_ONLY.json',
         'STEP94_RULE2_GAIN_EXACT_CPT14_ENCOUNTER_KEY_V1','reconciliation')['analysis']
     need(a94['n']==gains,'Step93/94 gains')
-    # Source unknown category may have other schema label; do not merge categories silently.
-    cats=a94['patient_overlapping_categories']
-    out['S12']=[[label,count(cats[k],gains)] for k,label in ATTR.items()]
-    need(not (set(cats)-set(ATTR)),'unmapped Step94 category')
+    out['S12']=attribution_rows(a94['patient_overlapping_categories'],gains)
     r92=report('step92_demographic_restriction_private/restriction_decomposition_LOCAL_ONLY.json',
         'STEP92_DEMOGRAPHIC_RESTRICTION_PRIVATE','step91_reconciliation')['analysis']
     r95=report('step95_missingness_uncertainty_private/missingness_b1999_LOCAL_ONLY.json',
