@@ -289,7 +289,7 @@ def main():
         with plt.rc_context():
             rd.draw(rdrows,out/"Figure2_demographic_contrasts")
         with plt.rc_context():
-            mod.draw(data,out/"FigureS1_modality.png")
+            mod.draw(data,out/"FigureS1_modality.png",publication=True)
         expected=5 if "S27" in rows else 4
         audit.require(len(list(out.glob("*.png")))==expected,"Unexpected figure count")
         print(f"Figures rendered: {expected}/5")
