@@ -86,3 +86,40 @@ No new data extraction or analysis was initiated by this work.
 ## v1.28.1 document packaging
 
 The controlled clean and tracked Word documents replace only the five figure drawings. Text, citation fields and table XML were reconciled with the clean v1.28 files without changes. Accepting the tracked drawings restores the new figure payloads; rejecting restores the v1.28 payloads. All four documents were rendered and the changed figure pages inspected. The tracked copies show original and replacement plots and may have additional pages. The approved-workstation original PNG/PDF should be used for standalone publication figures, particularly S1. No study data, private figures or fingerprints are included in Git. This update does not resolve the remaining table lineage, declarations or data governance checks.
+
+## Remaining v1.28.1 table and code release audit (2026-12-18)
+
+The remaining display-table validator `scripts/audit_v1281_remaining_tables.py` reconstructs canonical cells from prior private reports. Use its `--supplement` mode on the computer with Word and the default frozen-report mode on the approved workstation. The two fingerprints must match for each table before recording a pass. No manuscript counts or fingerprints are committed. S1 exact CPT14 membership/modality was reviewed against Step62. S2 four-rule definitions were reviewed against Step63 reciprocal date-compatible linking and Step68/91 rule masks; this is implementation concordance, not independently confirmed clinical episodes. S1 historical annual CPT title/validity review remains separate.
+
+| Table | Frozen evidence |
+|---|---|
+| S3 | Step78 endpoint sensitivity CSV (including common year × ambiguity estimates); crude counts independently compared with Step68 |
+| S5, S9, S10 | Step82 flow/baseline JSON, independently rebuilt via Step83 disclosure policy, not a public disclosure authorization |
+| S6, S7 | Archived Step83 terminal report, or explicit reproduction of the *same* grouped-binomial models on frozen Step62/63/68 checkpoints (no ZIP scan). Sex direction reversed from original male-minus-female report to manuscript female-minus-male, including CI endpoints |
+| S11, S13 | Step93 linkage and mutually exclusive modality partitions, reconciled with Step91 |
+| S12 | Step94 exact gain attribution aggregate; overlapping category counts, reconciled to Step93 gains |
+| S15, S17 | Step95 nested bootstrap decomposition and exploratory point-estimate interaction |
+| S16 | Step92 restriction-specific point estimates |
+| S24 | Step101B exact code role and effective-period audit bound by digest to Step101C extraction receipt |
+
+Status: validator and fabricated tests implemented; matching workstation fingerprints are pending. The archived Diamond S27 remains arithmetic-only; no Diamond/NIS reruns. The remaining table validator does not independently reproduce every bootstrap draw or verify every prose statement.
+
+```bash
+python -m pytest -q tests/test_audit_v1281_remaining_tables.py tests/test_prepare_v1281_code_candidate.py
+python scripts/audit_v1281_remaining_tables.py --reproduce-existing-gain-models \
+  --acknowledge I_CONFIRM_INTERNAL_REVIEW_ONLY
+```
+
+If the original Step83 terminal output is saved inside the approved private results root, replace the reproduction option with `--gain-transcript /absolute/private/path` instead. With neither option, S6/S7 are pending. No new analyses, raw extraction or new cohort are required; existing gain-model reproduction reads frozen checkpoints only. Return fingerprints/status only.
+
+### Local code candidate, not publication clearance
+
+Live metadata at the start of this audit showed a public repository, historical default branch master and one draft, unmerged PR #1. Both branches remain necessary. The prior release audit documents five flagged historical files; no clinical binary or notebook contents were retrieved. Request prompt data-steward guidance for historical/public exposure and appropriate containment. Do not publish, merge, delete branches, change visibility or rewrite history solely because the staged tree passes the filename gate.
+
+```bash
+python scripts/prepare_v1281_code_candidate.py \
+  --out results/phase1/full_reconstruction_private/v1281_code_candidate_LOCAL_ONLY \
+  --acknowledge I_CONFIRM_INTERNAL_REVIEW_ONLY
+```
+
+This creates a history-free, private staged candidate of allowlisted committed code and text documentation, excluding all datasets, notebooks, results, archive files, images, CSV/JSON resources and workflow configuration. It runs the tracked-file gate on that candidate. This is not a released or fully tested code repository: text, hardcoded data, reference resource rights and test dependencies need review. Record full synthetic tests in the original authorized clone, then restore only reviewed required resources and test the final approved candidate before a fresh public code-only repository is created. Institutional clearance for the existing historical repository, Diamond aggregates, manuscript disclosures and author declarations must be documented separately. No branch changes or public release from this audit.
