@@ -74,12 +74,12 @@ def verify_supplement(data, supplement_path):
                 raise ValueError("Figure data disagree with S4 at "+str(key))
     return True
 
-def draw(data,output):
+def draw(data,output,*,publication=False):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    f,axes=plt.subplots(1,2,figsize=(10.5,3.9),sharex=True,sharey=True)
+    f,axes=plt.subplots(1,2,figsize=(7.4,2.9) if publication else (10.5,3.9),sharex=True,sharey=True)
     fig_y=list(range(len(MODALITIES)))
     for p,ax in enumerate(axes):
         for y,point in zip(fig_y,data[p]):
@@ -95,20 +95,23 @@ def draw(data,output):
         ax.grid(axis="x",alpha=0.16)
         ax.set_xlim(0,50)
         ax.set_xticks((0,10,20,30,40,50))
-        ax.tick_params(axis="both",labelsize=9)
+        ax.tick_params(axis="both",labelsize=10 if publication else 9)
+        if publication:
+            ax.tick_params(axis="y",length=0)
         for side in ("left","right","top"):
             ax.spines[side].set_visible(False)
     axes[0].invert_yaxis()
-    f.supxlabel("Patients with a recorded CPT code (%)",fontsize=10,y=0.12)
+    f.supxlabel("Patients with a recorded CPT code (%)",fontsize=11 if publication else 10,y=0.15 if publication else 0.12)
     keys=[Line2D([0],[0],marker="o",color="none",markerfacecolor="#293136",
                   markeredgecolor="#293136",markersize=7,label="Index inpatient"),
           Line2D([0],[0],marker="s",color="none",markerfacecolor="white",
                   markeredgecolor="#086998",markeredgewidth=2,markersize=7,
                   label="Index or other same-day encounter")]
-    f.legend(handles=keys,ncol=2,loc="lower center",frameon=False,fontsize=9,
-             bbox_to_anchor=(0.5,-0.015))
-    f.subplots_adjust(left=0.14,right=0.985,bottom=0.24,top=0.87,wspace=0.14)
-    f.savefig(output,dpi=250,facecolor="white")
+    f.legend(handles=keys,ncol=2,loc="lower center",frameon=False,fontsize=10 if publication else 9,
+             bbox_to_anchor=(0.5,0.015 if publication else -0.015))
+    f.subplots_adjust(left=0.15 if publication else 0.14,right=0.985,
+                      bottom=0.29 if publication else 0.24,top=0.87,wspace=0.14)
+    f.savefig(output,dpi=400 if publication else 250,facecolor="white")
     plt.close(f)
 
 def main():
@@ -117,6 +120,8 @@ def main():
     ap.add_argument("--supplement",type=Path,
                     help="Optional independent S4 display-value reconciliation")
     ap.add_argument("--output",type=Path,default=OUTPUT)
+    ap.add_argument("--publication-layout",action="store_true",
+                    help="Compact layout and readable typography at manuscript width")
     ap.add_argument("--acknowledge",required=True)
     args=ap.parse_args()
     if args.acknowledge!=ACK:
@@ -132,7 +137,7 @@ def main():
     if args.supplement:
         verify_supplement(data,args.supplement)
     args.output.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
-    draw(data,args.output)
+    draw(data,args.output,publication=args.publication_layout)
     os.chmod(args.output,0o600)
     print("Figure 1 built from frozen Step68 modality aggregates (no clinical-table scan)")
     print("S4 reconciliation:", "PASS" if args.supplement else "NOT REQUESTED")
